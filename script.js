@@ -330,11 +330,15 @@ function handlePhotoUpload(event) {
     return;
   }
 
-  if (file.size > 2 * 1024 * 1024) {
-    message.textContent = "Please choose an image smaller than 2 MB.";
-    event.target.value = "";
-    return;
-  }
+ if (file.size > 2 * 1024 * 1024) {
+  message.textContent =
+    "Image size exceeds 2 MB. Please upload an image smaller than 2 MB.";
+
+  message.setAttribute("role", "alert");
+
+  event.target.value = "";
+  return;
+}
 
   const reader = new FileReader();
 
@@ -343,6 +347,7 @@ function handlePhotoUpload(event) {
     saveResume();
     renderPreview();
     message.textContent = "Photo added to your resume.";
+    alert("Image size exceeds 2 MB. Please select a smaller image.");
   });
 
   reader.addEventListener("error", function () {
@@ -484,8 +489,8 @@ if (profile.photo && profile.showPhoto !== false) {
   addContactItem(contact, profile.email, "mailto:");
   addContactItem(contact, profile.phone, "tel:");
   addContactItem(contact, profile.address);
-  addContactItem(contact, profile.linkedin, "");
-  addContactItem(contact, profile.github, "");
+addContactItem(contact, profile.linkedin, "external");
+addContactItem(contact, profile.github, "external");
 
   const summaryBox = document.querySelector("#preview-summary");
   summaryBox.hidden = !profile.summary.trim();
@@ -510,7 +515,21 @@ function addContactItem(container, value, linkPrefix) {
 
   const item = document.createElement(linkPrefix ? "a" : "span");
   item.textContent = value;
-  if (linkPrefix) item.href = linkPrefix + value;
+
+  if (linkPrefix === "external") {
+    // Add https:// if the user has not entered a protocol.
+    const url = /^https?:\/\//i.test(value)
+      ? value.trim()
+      : "https://" + value.trim();
+
+    item.href = url;
+    item.target = "_blank";
+    item.rel = "noopener noreferrer";
+
+  } else if (linkPrefix) {
+    item.href = linkPrefix + value;
+  }
+
   container.append(item);
 }
 
