@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create, preview, and print a professional resume.">
+  <title>Simple Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">Resume Builder</a>
+    <nav aria-label="Main navigation">
+      <a href="#builder">Edit resume</a>
+      <a href="#preview">Preview</a>
+    </nav>
+  </header>
+
+  <main id="home" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">A simple resume builder</p>
+      <h1 id="page-title">Build a resume that tells your story.</h1>
+      <p>Enter your details and watch the preview update as you type.</p>
+    </section>
+
+    <div class="workspace">
+      <section id="builder" class="panel builder-panel" aria-labelledby="builder-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Your information</p>
+            <h2 id="builder-title">Edit your resume</h2>
+          </div>
+          <span id="save-status" class="status-message" role="status">
+            Changes save in this browser
+          </span>
+        </div>
+
+        <form id="resume-form" novalidate>
+          <fieldset class="form-section">
+            <legend>Personal information</legend>
+
+            <label for="name">Full name</label>
+            <input
+              id="name"
+              name="name"
+              data-profile-field="name"
+              type="text"
+              placeholder="Your name"
+              autocomplete="name"
+              required
+            >
+
+            <div class="form-grid">
+              <div>
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  data-profile-field="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+              <div>
+                <label for="phone">Phone</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  data-profile-field="phone"
+                  type="tel"
+                  placeholder="Your phone number"
+                  autocomplete="tel"
+                >
+              </div>
+            </div>
+
+            <label for="address">Address</label>
+            <input
+              id="address"
+              name="address"
+              data-profile-field="address"
+              type="text"
+              placeholder="City, Country"
+              autocomplete="street-address"
+            >
+
+            <div class="form-grid">
+              <div>
+                <label for="linkedin">LinkedIn</label>
+                <input
+                  id="linkedin"
+                  name="linkedin"
+                  data-profile-field="linkedin"
+                  type="url"
+                  placeholder="https://linkedin.com/in/you"
+                >
+              </div>
+              <div>
+                <label for="github">GitHub</label>
+                <input
+                  id="github"
+                  name="github"
+                  data-profile-field="github"
+                  type="url"
+                  placeholder="https://github.com/you"
+                >
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Profile photo</legend>
+
+            <label for="photo-upload">Choose a photo (optional)</label>
+            <input
+              id="photo-upload"
+              name="photo"
+              type="file"
+              accept="image/*"
+            >
+
+            <label class="checkbox-label" for="show-photo">
+              <input id="show-photo" type="checkbox" checked>
+              Show my photo on the resume
+            </label>
+
+            <p class="field-hint">Choose an image file up to 2 MB.</p>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Career objective or summary</legend>
+
+            <label for="summary">A short introduction</label>
+            <textarea
+              id="summary"
+              name="summary"
+              data-profile-field="summary"
+              rows="4"
+              placeholder="Briefly describe your strengths and career goal."
+            ></textarea>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Skills</legend>
+
+            <label for="skills">Your skills</label>
+            <textarea
+              id="skills"
+              name="skills"
+              data-section-type="skills"
+              rows="3"
+              placeholder="HTML, CSS, JavaScript"
+            ></textarea>
+            <p class="field-hint">Separate skills with commas.</p>
+          </fieldset>
+
+          <section
+            class="form-section repeatable-section"
+            aria-labelledby="education-title"
+          >
+            <div class="repeatable-heading">
+              <h3 id="education-title">Education</h3>
+              <button
+                class="button button-secondary"
+                type="button"
+                data-add-entry="education"
+              >
+                + Add Education
+              </button>
+            </div>
+            <div id="education-entries" class="entry-list"></div>
+          </section>
+
+          <section
+            class="form-section repeatable-section"
+            aria-labelledby="project-title"
+          >
+            <div class="repeatable-heading">
+              <h3 id="project-title">Projects</h3>
+              <button
+                class="button button-secondary"
+                type="button"
+                data-add-entry="project"
+              >
+                + Add Project
+              </button>
+            </div>
+            <div id="project-entries" class="entry-list"></div>
+          </section>
+
+          <section
+            class="form-section repeatable-section"
+            aria-labelledby="experience-title"
+          >
+            <div class="repeatable-heading">
+              <h3 id="experience-title">Experience</h3>
+              <button
+                class="button button-secondary"
+                type="button"
+                data-add-entry="experience"
+              >
+                + Add Experience
+              </button>
+            </div>
+            <div id="experience-entries" class="entry-list"></div>
+          </section>
+
+          <section
+            class="form-section repeatable-section"
+            aria-labelledby="certification-title"
+          >
+            <div class="repeatable-heading">
+              <h3 id="certification-title">Certifications &amp; achievements</h3>
+              <button
+                class="button button-secondary"
+                type="button"
+                data-add-entry="certification"
+              >
+                + Add Certification
+              </button>
+            </div>
+            <div id="certification-entries" class="entry-list"></div>
+          </section>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">
+              Check required fields
+            </button>
+            <button
+              id="clear-resume"
+              class="button button-secondary"
+              type="button"
+            >
+              Clear resume
+            </button>
+          </div>
+
+          <p
+            id="form-message"
+            class="form-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+
+      <section
+        id="preview"
+        class="panel preview-panel"
+        aria-labelledby="preview-title"
+      >
+        <div class="panel-heading preview-toolbar">
+          <div>
+            <p class="eyebrow">Live result</p>
+            <h2 id="preview-title">Resume preview</h2>
+          </div>
+          <button
+            id="print-resume"
+            class="button button-primary"
+            type="button"
+          >
+            Print / Save as PDF
+          </button>
+        </div>
+
+        <article id="resume-preview" class="resume-paper" aria-live="polite">
+          <header class="resume-heading">
+            <img
+              id="preview-photo"
+              class="resume-photo"
+              alt="Profile photo"
+              hidden
+            >
+            <h2 id="preview-name">Your Name</h2>
+            <div id="preview-contact" class="resume-contact"></div>
+          </header>
+
+          <section id="preview-summary" class="preview-section" hidden></section>
+          <section id="preview-skills" class="preview-section" hidden></section>
+          <section id="preview-education" class="preview-section" hidden></section>
+          <section id="preview-projects" class="preview-section" hidden></section>
+          <section id="preview-experience" class="preview-section" hidden></section>
+          <section id="preview-certification" class="preview-section" hidden></section>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Your resume is stored in this browser. Use Print / Save as PDF to save a copy.</p>
+  </footer>
+</body>
+</html>
