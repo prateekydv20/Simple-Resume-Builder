@@ -318,6 +318,7 @@ function validateResume(event) {
   saveResume();
 }
 
+
 function handlePhotoUpload(event) {
   const file = event.target.files[0];
   const message = document.querySelector("#form-message");
@@ -330,15 +331,18 @@ function handlePhotoUpload(event) {
     return;
   }
 
- if (file.size > 2 * 1024 * 1024) {
-  message.textContent =
-    "Image size exceeds 2 MB. Please upload an image smaller than 2 MB.";
+  // Check image size (maximum 2 MB)
+  if (file.size > 2 * 1024 * 1024) {
+    message.textContent =
+      "Image size exceeds 2 MB. Please upload an image smaller than 2 MB.";
 
-  message.setAttribute("role", "alert");
+    message.setAttribute("role", "alert");
 
-  event.target.value = "";
-  return;
-}
+    alert("Image size exceeds 2 MB. Please select a smaller image.");
+
+    event.target.value = "";
+    return;
+  }
 
   const reader = new FileReader();
 
@@ -347,7 +351,6 @@ function handlePhotoUpload(event) {
     saveResume();
     renderPreview();
     message.textContent = "Photo added to your resume.";
-    alert("Image size exceeds 2 MB. Please select a smaller image.");
   });
 
   reader.addEventListener("error", function () {
@@ -357,6 +360,7 @@ function handlePhotoUpload(event) {
 
   reader.readAsDataURL(file);
 }
+
 
 function handlePhotoToggle(event) {
   profile.showPhoto = event.target.checked;
