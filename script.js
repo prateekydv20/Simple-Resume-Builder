@@ -585,17 +585,44 @@ function renderEntryPreview(sectionType) {
       entry.append(name);
     }
 
-    const metaParts = [
-      section.content.organization,
-      section.content.dates
-    ].filter(Boolean);
+   
+const meta = document.createElement("p");
+meta.className = "entry-meta";
 
-    if (metaParts.length > 0) {
-      const meta = document.createElement("p");
-      meta.className = "entry-meta";
-      meta.textContent = metaParts.join(" · ");
-      entry.append(meta);
+if (section.content.organization) {
+  meta.append(document.createTextNode(section.content.organization));
+}
+
+if (section.content.dates) {
+  if (sectionType === "project") {
+    const link = document.createElement("a");
+    const projectUrl = section.content.dates.trim();
+
+    link.href = /^https?:\/\//i.test(projectUrl)
+      ? projectUrl
+      : "https://" + projectUrl;
+
+    link.textContent = "View Project";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    if (section.content.organization) {
+      meta.append(document.createTextNode(" · "));
     }
+
+    meta.append(link);
+  } else {
+    if (section.content.organization) {
+      meta.append(document.createTextNode(" · "));
+    }
+
+    meta.append(document.createTextNode(section.content.dates));
+  }
+}
+
+if (meta.childNodes.length > 0) {
+  entry.append(meta);
+}
 
     if (section.content.details) {
       const details = document.createElement("p");
@@ -650,6 +677,9 @@ async function loadSampleProfile() {
           .filter(Boolean)
           .join(", ")
       : "";
+    sections = sections.filter(function (section) {
+  return !section.id.startsWith("sample-experience-");
+});
 
     if (user.company) {
       sections.push({
